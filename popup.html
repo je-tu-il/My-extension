@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Clear & Notifs</title>
+    <style>
+      body{font-family: Arial, sans-serif; width:260px; padding:12px}
+      button{display:block; width:100%; margin:6px 0; padding:8px}
+      .counts{display:flex; justify-content:space-between; margin-top:8px}
+    </style>
+  </head>
+  <body>
+    <button id="clear-history">Supprimer historique</button>
+    <button id="clear-downloads">Supprimer historique téléchargements</button>
+    <button id="clear-cookies">Supprimer cookies</button>
+    <div style="margin-top:12px">
+      <button id="refresh-notifs">Rafraîchir notifications YouTube / Instagram</button>
+      <div class="counts">
+        <div>YouTube: <span id="yt-count">—</span></div>
+        <div>Instagram: <span id="ig-count">—</span></div>
+      </div>
+    </div>
+    <script src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Clear & Notifs (YouTube / Instagram)",
+  "version": "1.0",
+  "description": "Supprime historique, historique de téléchargements, cookies, et montre les notifications YouTube & Instagram.",
+  "permissions": [
+    "browsingData",
+    "downloads",
+    "cookies",
+    "scripting",
+    "activeTab",
+    "storage"
+  ],
+  "host_permissions": [
+    "*://*.youtube.com/*",
+    "*://*.instagram.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Clear & Notifs"
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}
