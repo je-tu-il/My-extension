@@ -1,25 +1,65 @@
 <!doctype html>
-<html>
-  <head>
-    <meta charset="utf-8" />
-    <title>Clear & Notifs</title>
-    <style>
-      body{font-family: Arial, sans-serif; width:260px; padding:12px}
-      button{display:block; width:100%; margin:6px 0; padding:8px}
-      .counts{display:flex; justify-content:space-between; margin-top:8px}
-    </style>
-  </head>
-  <body>
-    <button id="clear-history">Supprimer historique</button>
-    <button id="clear-downloads">Supprimer historique téléchargements</button>
-    <button id="clear-cookies">Supprimer cookies</button>
-    <div style="margin-top:12px">
-      <button id="refresh-notifs">Rafraîchir notifications YouTube / Instagram</button>
-      <div class="counts">
-        <div>YouTube: <span id="yt-count">—</span></div>
-        <div>Instagram: <span id="ig-count">—</span></div>
-      </div>
-    </div>
-    <script src="popup.js"></script>
-  </body>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Données et notifications</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --surface: #f4f6fa;
+      --card: #ffffff;
+      --ink: #1d2637;
+      --muted: #506077;
+      --border: #cbd4e1;
+      --accent: #1c50af;
+      --danger: #951c3d;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --surface: #161c26;
+        --card: #202938;
+        --ink: #f0f4fa;
+        --muted: #bbc9dc;
+        --border: #46546b;
+        --accent: #aacaff;
+        --danger: #ffb0c1;
+      }
+    }
+    * { box-sizing: border-box; }
+    body { width: min(19.5rem, 100vw); margin: 0; padding: 1rem; background: var(--surface); color: var(--ink); font: 14px/1.45 system-ui, sans-serif; }
+    h1, h2, dl, dd { margin: 0; }
+    h1 { font-size: 1.25rem; letter-spacing: -.035em; }
+    h2 { font-size: .95rem; }
+    section { margin-top: .75rem; padding: .75rem; border: 1px solid var(--border); border-radius: .8rem; background: var(--card); }
+    button { display: block; width: 100%; min-height: 44px; text-align: left; margin-top: .4rem; padding: .4rem .6rem; font: inherit; border: 1px solid var(--border); border-radius: .55rem; background: var(--surface); color: var(--accent); cursor: pointer; }
+    button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+    .cleanup button { color: var(--danger); }
+    .counts { display: flex; justify-content: space-between; gap: .5rem; margin-top: .5rem; color: var(--muted); }
+    dd { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink); }
+    #notification-status { margin: .5rem 0 0; color: var(--muted); }
+    #notification-status:empty { display: none; }
+  </style>
+</head>
+<body>
+  <h1>Données et notifications</h1>
+  <main>
+    <section aria-labelledby="notifications-title">
+      <h2 id="notifications-title">Notifications</h2>
+      <dl class="counts">
+        <div><dt>YouTube</dt><dd id="yt-count">—</dd></div>
+        <div><dt>Instagram</dt><dd id="ig-count">—</dd></div>
+      </dl>
+      <button type="button" id="refresh-notifs">Actualiser les compteurs</button>
+      <p id="notification-status" role="status"></p>
+    </section>
+    <section class="cleanup" aria-labelledby="cleanup-title">
+      <h2 id="cleanup-title">Effacer les données du navigateur</h2>
+      <button type="button" id="clear-history">Historique de navigation</button>
+      <button type="button" id="clear-downloads">Liste des téléchargements</button>
+      <button type="button" id="clear-cookies">Cookies</button>
+    </section>
+  </main>
+  <script src="popup.js"></script>
+</body>
 </html>
